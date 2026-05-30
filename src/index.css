@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Fraunces:wght@400;700&family=Jost:wght@300;400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #FAF7F2;
+  --color-sage: #D4AA50;
+  --color-mist: #06110c;
+  --color-ivory: #0d2218;
+  --color-gold: #B8882A;
+  --color-gold-light: #D4AA50;
+  --color-earth: #8B5E3C;
+  --color-charcoal: #F1EFEA;
+  --color-stone: #9DB4A7;
+  --color-cream: #122c1f;
+  --color-overlay: rgba(6, 17, 12, 0.7);
+
+  --font-display: "Cormorant Garamond", serif;
+  --font-headings: "Fraunces", serif;
+  --font-subheading: "DM Serif Display", serif;
+  --font-sans: "Jost", sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Base interactive underline grows from center animation */
+.nav-link-underline {
+  position: relative;
+}
+.nav-link-underline::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 1.5px;
+  bottom: -4px;
+  left: 0;
+  background-color: currentColor;
+  transform-origin: bottom center;
+  transition: transform 0.3s ease-out;
+}
+.nav-link-underline:hover::after {
+  transform: scaleX(1);
+}
+
+/* Custom scrollbar matching forest theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ivory);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-forest);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-sage);
+}
+
+/* Pulse animation for WhatsApp button */
+@keyframes whatsapp-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4);
+  }
+  100% {
+    box-shadow: 0 0 0 16px rgba(37, 211, 102, 0);
+  }
+}
+
+.whatsapp-pulse-btn {
+  animation: whatsapp-pulse 2s infinite;
+}

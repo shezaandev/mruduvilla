@@ -1,0 +1,6 @@
+{
+  "name": "Mrudu Villa Lonavala",
+  "description": "Luxury private 4BHK, 5BHK, and 6BHK villas with private pools, caretakers, and chefs in Malavali, Lonavala, India.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
